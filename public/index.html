@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ATS CV Pro — Simple, ATS-friendly resume builder and optimizer with Google XYZ bullet rewrites and PDF export." />
-  <title>ATS CV Pro — Resume Builder & Enhancer</title>
+  <title>ATS CV Pro — Executive Resume Builder & Enhancer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <!-- html2pdf bundle for direct 1-click high-res PDF generation -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -16,31 +16,37 @@
     <!-- TOP NAVBAR -->
     <header class="navbar">
       <div class="navbar-container">
-        <a href="/" class="logo" aria-label="ATS CV Pro Home">
-          <span class="logo-mark" aria-hidden="true"></span>
+        <div class="logo">
+          <span class="logo-icon">✦</span>
           <span class="logo-title">ATS CV <span class="logo-accent">PRO</span></span>
-          <span class="badge-green">ATS Ready</span>
-        </a>
-        <nav class="nav-actions" aria-label="Primary actions">
-          <button id="create-scratch-btn" type="button" class="nav-btn primary">New Blank Resume</button>
-          <button id="new-upload-nav-btn" type="button" class="nav-btn">Upload File</button>
-        </nav>
+          <span class="badge-blue">EXECUTIVE EDITION</span>
+        </div>
+        <div class="nav-actions">
+          <button id="create-scratch-btn" class="nav-btn highlight">➕ Create Blank Resume</button>
+          <button id="new-upload-nav-btn" class="nav-btn">🔄 Upload New File</button>
+          <button id="theme-toggle-btn" class="nav-btn theme-toggle">
+            <span id="theme-icon">🌙</span> <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <!-- HERO SECTION -->
     <section class="hero">
-      <div class="hero-badge">Google XYZ Formula &bull; ATS Scannable &bull; PDF Export</div>
-      <h1 class="hero-title">ATS Resume Enhancer &amp; Builder</h1>
-      <p class="hero-subtitle">Upload or paste your resume to check ATS readiness, strengthen bullets with the Google XYZ formula, and export a clean PDF.</p>
-
+      <div class="hero-badge">
+        <span class="pulse-dot"></span> GOOGLE XYZ FORMULA • ATS SCANNABLE • DIRECT PDF
+      </div>
+      <h1 class="hero-title">Executive ATS Resume Enhancer & Builder</h1>
+      <p class="hero-subtitle">Create or enhance your resume with authentic ATS-compliant layouts, Google XYZ action bullets, live paper preview, and 1-click high-res PDF exports.</p>
+      
+      <!-- PRESETS & CREATE Scratch BAR -->
       <div class="preset-bar">
-        <span class="preset-label">Starter Presets:</span>
-        <button id="hero-blank-btn" type="button" class="preset-chip primary-chip">Blank Template</button>
-        <button type="button" class="preset-chip" data-preset="swe">Software Engineer</button>
-        <button type="button" class="preset-chip" data-preset="pm">Product Manager</button>
-        <button type="button" class="preset-chip" data-preset="data">Data Analyst</button>
-        <button type="button" class="preset-chip" data-preset="mkt">Marketing Lead</button>
+        <span class="preset-label">STARTER OPTIONS:</span>
+        <button id="hero-blank-btn" class="preset-chip primary-chip">✨ Create Resume From Blank Template</button>
+        <button class="preset-chip" data-preset="swe">💻 Software Engineer</button>
+        <button class="preset-chip" data-preset="pm">🚀 Product Manager</button>
+        <button class="preset-chip" data-preset="data">📊 Data Analyst</button>
+        <button class="preset-chip" data-preset="mkt">🎯 Marketing Lead</button>
       </div>
     </section>
 
@@ -51,79 +57,102 @@
           <!-- LEFT COLUMN: CV FILE & TEXT -->
           <div class="input-col">
             <div class="col-header">
-              <h2>1. Resume Input</h2>
-              <span class="col-desc">Upload a .PDF, .DOCX, or .TXT file, or edit your text below</span>
+              <h2>1. Document Input / Scratch Editor</h2>
+              <span class="col-desc">Upload file (.PDF, .DOCX, .TXT) or fill/edit resume text below</span>
             </div>
-
-            <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Upload resume file">
+            
+            <div class="drop-zone" id="drop-zone">
               <input type="file" id="cv-file" accept=".pdf,.docx,.doc,.txt" hidden />
               <div class="drop-zone-content">
-                <p class="drop-text">Drag and drop your <strong>PDF, DOCX, or TXT</strong> file here</p>
-                <button type="button" id="browse-btn" class="browse-btn">Browse File</button>
-                <span id="upload-status" class="upload-status" aria-live="polite"></span>
+                <span class="drop-icon">📄</span>
+                <p class="drop-text">Drag & drop your <strong>.PDF, .DOCX, or .TXT</strong> file here</p>
+                <button type="button" id="browse-btn" class="browse-btn-blue">📂 Browse & Select Document File</button>
+                <span id="upload-status" class="upload-status"></span>
               </div>
             </div>
 
             <div class="textarea-wrapper">
               <div class="textarea-header-row">
-                <label class="field-label" for="cv-text">Resume Content</label>
-                <button type="button" id="load-guide-template-btn" class="text-link-btn">Load Guided Template</button>
+                <label class="field-label" for="cv-text">Resume Editor & Creator Suite</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <span id="editor-mode-badge" class="badge-mode">✨ BLANK CANVAS CREATOR</span>
+                  <button type="button" id="load-guide-template-btn" class="text-link-btn">📋 Load ATS Guided Template</button>
+                </div>
               </div>
-              <textarea id="cv-text" placeholder="Paste your resume text or type your details here...
 
-FULL NAME
-Location | email@example.com | (555) 000-0000 | linkedin.com/in/yourprofile
+              <!-- RESUME CREATOR EDITING SUITE TOOLBAR -->
+              <div class="editor-toolbar-suite">
+                <div class="toolbar-group">
+                  <span class="tb-label">INSERT SECTIONS:</span>
+                  <button type="button" class="tool-btn" data-tool="contact" title="Insert Contact & Header Block">👤 Contact</button>
+                  <button type="button" class="tool-btn" data-tool="summary" title="Insert Professional Summary">📝 Summary</button>
+                  <button type="button" class="tool-btn" data-tool="exp" title="Insert Experience Block">💼 Experience</button>
+                  <button type="button" class="tool-btn xyz-btn" data-tool="xyz" title="Insert Google XYZ Action Bullet">⚡ Google XYZ Bullet</button>
+                  <button type="button" class="tool-btn" data-tool="skills" title="Insert Technical Skills">🎯 Skills</button>
+                  <button type="button" class="tool-btn" data-tool="edu" title="Insert Education & Certifications">🎓 Education</button>
+                  <button type="button" class="tool-btn" data-tool="projects" title="Insert Key Projects">🏆 Projects</button>
+                </div>
+                <div class="toolbar-group">
+                  <span class="tb-label">FORMAT:</span>
+                  <button type="button" class="tool-btn fmt-btn" data-fmt="bold" title="Bold text (Ctrl+B)"><b>B</b></button>
+                  <button type="button" class="tool-btn fmt-btn" data-fmt="italic" title="Italic text (Ctrl+I)"><i>I</i></button>
+                  <button type="button" class="tool-btn fmt-btn" data-fmt="bullet" title="Bullet Point">• Bullet</button>
+                  <button type="button" class="tool-btn fmt-btn" data-fmt="h2" title="Section Heading">H2 Section</button>
+                  <button type="button" class="tool-btn fmt-btn" data-fmt="hr" title="Divider Line">― Line</button>
+                </div>
+                <div class="toolbar-group right-group">
+                  <button type="button" class="tool-btn danger-btn" id="clear-canvas-btn" title="Clear page and start 100% blank sheet">🧹 Clear Blank Sheet</button>
+                </div>
+              </div>
 
-PROFESSIONAL SUMMARY
-Experienced professional skilled in project execution, data analysis, and cross-functional collaboration...
-
-PROFESSIONAL EXPERIENCE
-Job Title — Company Name (2021 – Present)
-- Accomplished [X], as measured by [Y], by doing [Z]
-- Led team initiative that reduced operational costs by 20%
-
-EDUCATION
-Degree Name — University Name (Graduation Year)"></textarea>
+              <textarea id="cv-text" placeholder="Start typing your resume from scratch, or click the toolbar buttons above (👤 Contact, 📝 Summary, 💼 Experience, ⚡ Google XYZ Bullet, 🎯 Skills) to build your ATS resume section by section..."></textarea>
+              
+              <div class="editor-stats-bar">
+                <span id="stat-words">Words: 0</span>
+                <span id="stat-bullets">Bullets: 0</span>
+                <span id="stat-metrics">Metrics Detected: 0</span>
+                <span class="stat-status">● Single-Column ATS Scannable</span>
+              </div>
             </div>
           </div>
 
           <!-- RIGHT COLUMN: TARGET ROLE & JOB MATCHING -->
           <div class="input-col">
             <div class="col-header">
-              <h2>2. Target Job &amp; Optimization</h2>
-              <span class="col-desc">Optionally match keywords against a target role or job post</span>
+              <h2>2. Target Job & Optimization</h2>
+              <span class="col-desc">Match keywords against target job description</span>
             </div>
 
             <div class="field-group">
               <label class="field-label" for="target-role">Target Job Title (Optional)</label>
-              <input type="text" id="target-role" placeholder="e.g. Project Manager, Software Engineer, Analyst" />
+              <input type="text" id="target-role" placeholder="e.g. Project Manager / Marketing Specialist / Developer" />
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="job-desc">Job Description (Optional)</label>
-              <textarea id="job-desc" class="short-textarea" placeholder="Paste the job description to identify relevant ATS keywords and skill alignment..."></textarea>
+              <label class="field-label" for="job-desc">Job Description / Requirements (Optional)</label>
+              <textarea id="job-desc" class="short-textarea" placeholder="Paste target job listing here to analyze missing ATS keywords, hard skills, and experience gaps..."></textarea>
             </div>
 
             <div class="action-card">
               <div class="action-info">
-                <h3>Generate ATS Resume</h3>
-                <p>Calculates your ATS readiness score, improves bullet points, and builds a clean printable document.</p>
+                <h3>⚡ Generate Executive Paper Resume</h3>
+                <p>Calculates ATS score, formats Google XYZ bullets, and renders pure white paper document.</p>
               </div>
-              <button id="enhance-btn" type="button" class="primary-btn">
-                <span id="btn-text">Enhance &amp; Preview Resume</span>
+              <button id="enhance-btn" class="primary-btn-blue">
+                <span id="btn-text">⚡ ENHANCE & PREVIEW EXECUTIVE RESUME</span>
               </button>
-              <p id="error-msg" class="error-msg" role="alert"></p>
+              <p id="error-msg" class="error-msg"></p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- LOADING VIEW -->
-      <section id="loading-view" class="panel hidden" aria-live="polite">
+      <section id="loading-view" class="panel hidden">
         <div class="loading-container">
-          <div class="spinner" aria-hidden="true"></div>
-          <h3 class="loading-title">Formatting ATS Resume</h3>
-          <p id="loading-step" class="loading-step">Scanning layout and section structure...</p>
+          <div class="spinner-blue"></div>
+          <h3 class="loading-title">Formatting ATS Resume...</h3>
+          <p id="loading-step" class="loading-step">Scanning ATS structural layout and section compliance...</p>
           <div class="loading-progress">
             <div class="progress-bar-inner"></div>
           </div>
@@ -140,86 +169,190 @@ Degree Name — University Name (Graduation Year)"></textarea>
               <span class="score-max">/100</span>
             </div>
             <div class="score-meta">
-              <span id="score-verdict" class="score-verdict">ATS Ready</span>
-              <span class="score-subtext">Overall ATS Readiness Score</span>
+              <span id="score-verdict" class="score-verdict">ATS SCANNABLE</span>
+              <div id="mnc-tier-badge" class="mnc-tier-badge">🏆 TOP TIER MNC SHORTLIST</div>
+              <span class="score-subtext">Tier-1 MNC ATS Priority Weighted Score</span>
             </div>
           </div>
 
           <div class="breakdown-grid">
-            <div class="meter-card">
+            <div class="meter-card priority-card p1">
               <div class="meter-header">
-                <span>Structure &amp; Format</span>
-                <strong id="m-format">--%</strong>
-              </div>
-              <div class="meter-bar"><div id="bar-format" class="meter-fill" style="width: 0%"></div></div>
-            </div>
-
-            <div class="meter-card">
-              <div class="meter-header">
-                <span>Action Verbs</span>
-                <strong id="m-verbs">--%</strong>
-              </div>
-              <div class="meter-bar"><div id="bar-verbs" class="meter-fill" style="width: 0%"></div></div>
-            </div>
-
-            <div class="meter-card">
-              <div class="meter-header">
-                <span>Quantified Metrics</span>
-                <strong id="m-impact">--%</strong>
-              </div>
-              <div class="meter-bar"><div id="bar-impact" class="meter-fill" style="width: 0%"></div></div>
-            </div>
-
-            <div class="meter-card">
-              <div class="meter-header">
-                <span>Keyword Match</span>
+                <span>🎯 Priority 1: Skills Match (35%)</span>
                 <strong id="m-keywords">--%</strong>
               </div>
               <div class="meter-bar"><div id="bar-keywords" class="meter-fill" style="width: 0%"></div></div>
+              <span id="p1-status" class="priority-status-text">Core Competency Check</span>
+            </div>
+
+            <div class="meter-card priority-card p2">
+              <div class="meter-header">
+                <span>📊 Priority 2: Experience & XYZ (30%)</span>
+                <strong id="m-impact">--%</strong>
+              </div>
+              <div class="meter-bar"><div id="bar-impact" class="meter-fill" style="width: 0%"></div></div>
+              <span id="p2-status" class="priority-status-text">Quantified Impact</span>
+            </div>
+
+            <div class="meter-card priority-card p3">
+              <div class="meter-header">
+                <span>🎓 Priority 3: Education & Certs (15%)</span>
+                <strong id="m-verbs">--%</strong>
+              </div>
+              <div class="meter-bar"><div id="bar-verbs" class="meter-fill" style="width: 0%"></div></div>
+              <span id="p3-status" class="priority-status-text">Credentials Verified</span>
+            </div>
+
+            <div class="meter-card priority-card p4">
+              <div class="meter-header">
+                <span>📐 Priority 4: Parsability (20%)</span>
+                <strong id="m-format">--%</strong>
+              </div>
+              <div class="meter-bar"><div id="bar-format" class="meter-fill" style="width: 0%"></div></div>
+              <span id="p4-status" class="priority-status-text">Single-Column Scannability</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEST MATCHING ROLE ACCORDING TO SKILLS -->
+        <div id="role-recommendations-banner" class="role-rec-banner">
+          <div class="role-rec-header">
+            <div class="role-title-group">
+              <span class="role-sparkle-icon">📄</span>
+              <div>
+                <span class="role-badge-tag">YOUR CV ANALYSIS: TOP RECOMMENDED POSITION ACCORDING TO YOUR CV</span>
+                <h2 id="best-role-title" class="best-role-title">Loading Best Role Match...</h2>
+              </div>
+            </div>
+            <div class="role-match-score-pill">
+              <span>ROLE MATCH:</span>
+              <strong id="best-role-match-pct">--%</strong>
+            </div>
+          </div>
+
+          <p id="best-role-reason" class="best-role-reason"></p>
+
+          <div style="margin-bottom: 16px;">
+            <button id="banner-view-rec-sections-btn" class="btn-blue-highlight">✨ Jump to Section-Wise Recommended Improvements</button>
+          </div>
+
+          <div class="best-role-missing-box">
+            <h4>💡 Skills Missing to Reach 100% Match for <span id="best-role-name-tag">this Role</span>:</h4>
+            <div id="best-role-missing-chips" class="chip-container"></div>
+          </div>
+
+          <div class="top-roles-grid">
+            <h4 class="top-roles-label">TOP 3 RECOMMENDED ROLES FOR YOUR SKILLSET:</h4>
+            <div id="recommended-roles-cards" class="roles-cards-row"></div>
+          </div>
+        </div>
+
+        <!-- TARGET ROLE SKILL GAP CHECKLIST -->
+        <div id="target-role-gap-card" class="target-role-gap-box">
+          <div class="gap-card-header">
+            <div>
+              <h3>⚠️ Recruiter Checklist: Missing Skills to Fill <span id="target-role-title-tag">Target Role</span></h3>
+              <p id="target-role-verdict" class="gap-card-verdict"></p>
+            </div>
+            <div class="gap-match-pill">
+              <span>ROLE READINESS:</span>
+              <strong id="target-role-score">--%</strong>
+            </div>
+          </div>
+
+          <div class="gap-two-col">
+            <div class="gap-group matched">
+              <h4>✅ Skills You Currently Have for this Role</h4>
+              <div id="target-matched-skills" class="chip-container"></div>
+            </div>
+            <div class="gap-group missing">
+              <h4>⚠️ Missing Skills Required to Fill this Role (Click + to Add to Resume)</h4>
+              <div id="target-missing-skills" class="chip-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRIORITY 1: SKILLS SCANNER BOX -->
+        <div class="mnc-skills-box">
+          <div class="mnc-skills-header">
+            <div>
+              <h3>🎯 MNC ATS Priority #1: Skills & Competency Scanner</h3>
+              <p>Top MNC systems (Workday, Taleo, iCIMS) rank candidates primarily by hard skills coverage.</p>
+            </div>
+            <div class="skills-match-badge">
+              <span>SKILL MATCH COVERAGE:</span>
+              <strong id="skill-match-pct">--%</strong>
+            </div>
+          </div>
+
+          <div class="skills-two-col">
+            <div class="skill-group matched">
+              <h4>✅ Matched Skills (Detected in Resume)</h4>
+              <div id="matched-skills-list" class="chip-container"></div>
+            </div>
+            <div class="skill-group missing">
+              <h4>⚠️ Missing Critical Skills (Target JD / Role Gaps)</h4>
+              <div id="missing-skills-list" class="chip-container"></div>
             </div>
           </div>
         </div>
 
         <!-- SUMMARY STATEMENT -->
         <div class="summary-box">
-          <h3>Executive Assessment</h3>
+          <h3>📋 Executive MNC Assessment Summary</h3>
           <p id="summary-text"></p>
         </div>
 
         <!-- TABS NAV -->
-        <div class="tabs-nav" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="paper" role="tab">Paper Preview &amp; PDF</button>
-          <button type="button" class="tab-btn" data-tab="bullets" role="tab">Bullet Rewrites</button>
-          <button type="button" class="tab-btn" data-tab="guide" role="tab">ATS Guide</button>
-          <button type="button" class="tab-btn" data-tab="overview" role="tab">Audit Details</button>
-          <button type="button" class="tab-btn" data-tab="keywords" role="tab">Keywords</button>
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="rec-sections">✨ Recommended Section-Wise Improvements</button>
+          <button class="tab-btn" data-tab="paper">📄 Executive Paper Preview & PDF Export</button>
+          <button class="tab-btn" data-tab="sections">📂 Parsed CV Sections & Upload</button>
+          <button class="tab-btn" data-tab="bullets">⚡ Bullet Rewrites (Google XYZ)</button>
+          <button class="tab-btn" data-tab="guide">💡 Real-Life ATS Guide</button>
+          <button class="tab-btn" data-tab="overview">📊 Executive Audit</button>
+          <button class="tab-btn" data-tab="keywords">🔑 Keywords & Match</button>
+        </div>
+
+        <!-- TAB 0: RECOMMENDED SECTION-WISE IMPROVEMENTS -->
+        <div id="tab-rec-sections" class="tab-content active">
+          <div class="sections-intro-card" style="margin-bottom: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3>✨ Recommended Section-Wise CV Enhancements</h3>
+                <p>Calculated section-by-section recommendations tailored to your uploaded CV and top recommended position match. Review recommendations for each section and click <strong>"⚡ Apply Recommendation to CV"</strong> to update your resume instantly.</p>
+              </div>
+              <button id="apply-all-recs-btn" class="btn-blue-highlight" style="padding: 10px 18px;">⚡ Apply All Recommendations to CV</button>
+            </div>
+          </div>
+          <div id="recommended-sections-container"></div>
         </div>
 
         <!-- TAB 1: PAPER PREVIEW & DIRECT PDF EXPORT -->
-        <div id="tab-paper" class="tab-content active">
+        <div id="tab-paper" class="tab-content">
           <div class="paper-toolbar">
             <div class="toolbar-left">
-              <button id="toolbar-new-upload-btn" type="button" class="btn-outline">Upload New File</button>
-              <span class="toolbar-label">Template:</span>
-              <button type="button" class="template-btn active" data-tpl="harvard">Harvard Classic</button>
-              <button type="button" class="template-btn" data-tpl="modern">Modern Clean</button>
-              <button type="button" class="template-btn" data-tpl="minimal">Minimalist</button>
+              <button id="toolbar-new-upload-btn" class="btn-blue-highlight" style="background: var(--card); color: var(--text-primary); border: 1px solid var(--border);">🔄 Upload New File</button>
+              <span class="toolbar-label">TEMPLATE:</span>
+              <button class="template-btn active" data-tpl="harvard">🎓 Harvard Classic</button>
+              <button class="template-btn" data-tpl="modern">💻 Modern Tech</button>
+              <button class="template-btn" data-tpl="minimal">✨ Minimalist Pro</button>
             </div>
             <div class="toolbar-right">
-              <button id="download-pdf-btn" type="button" class="btn-green">Download PDF</button>
-              <button id="print-pdf-btn" type="button" class="btn-outline">Print / Save PDF</button>
-              <button id="download-md-btn" type="button" class="btn-outline">Markdown (.md)</button>
-              <button id="copy-btn" type="button" class="btn-outline">Copy Text</button>
+              <button id="download-pdf-btn" class="btn-blue-highlight">⚡ Download PDF File</button>
+              <button id="print-pdf-btn" class="btn-outline-theme">🖨️ Save as PDF (Native)</button>
+              <button id="download-md-btn" class="btn-outline-theme">⬇️ Markdown (.md)</button>
+              <button id="copy-btn" class="btn-outline-theme">📋 Copy Text</button>
             </div>
           </div>
 
           <!-- PURE WHITE DOCUMENT PREVIEW SHEET -->
           <div class="paper-container">
             <div class="paper-float-bar">
-              <span class="paper-status-tag">Print &amp; PDF Ready Document</span>
-              <div class="paper-float-actions">
-                <button id="direct-paper-pdf-btn" type="button" class="btn-green">Export PDF</button>
-                <button id="direct-print-pdf-btn" type="button" class="btn-outline">Print</button>
+              <span class="paper-status-tag">📄 LIVE PRINT/PDF READY SHEET</span>
+              <div style="display: flex; gap: 8px;">
+                <button id="direct-paper-pdf-btn" class="btn-blue-highlight">⚡ Export PDF File</button>
+                <button id="direct-print-pdf-btn" class="btn-outline-theme">🖨️ Save as PDF (Print)</button>
               </div>
             </div>
             <div id="paper-document" class="paper-sheet tpl-harvard">
@@ -228,10 +361,85 @@ Degree Name — University Name (Graduation Year)"></textarea>
           </div>
         </div>
 
+        <!-- TAB 2: SECTION-WISE CV BREAKDOWN & INTERNSHIPS -->
+        <div id="tab-sections" class="tab-content">
+          <div class="sections-breakdown-container">
+            <div class="sections-intro-card">
+              <h3>📂 Extracted CV Sections & Upload Breakdown</h3>
+              <p>Top MNC ATS parsers split your CV into distinct sections. Below is your uploaded CV parsed section-by-section (including Contact, Summary, Education, Internships, Work Experience, Technical Skills, Projects, and Certifications).</p>
+            </div>
+
+            <div class="sections-grid-layout">
+              <!-- CONTACT SECTION CARD -->
+              <div class="section-detail-card">
+                <div class="card-sec-header">
+                  <span>👤 CONTACT & IDENTIFICATION</span>
+                  <span class="sec-status-badge green">✓ ATS Header Verified</span>
+                </div>
+                <div id="sec-contact-body" class="sec-card-body"></div>
+              </div>
+
+              <!-- SUMMARY SECTION CARD -->
+              <div class="section-detail-card">
+                <div class="card-sec-header">
+                  <span>📝 EXECUTIVE PROFESSIONAL SUMMARY</span>
+                  <span class="sec-status-badge blue">⚡ Google XYZ Enhanced</span>
+                </div>
+                <div id="sec-summary-body" class="sec-card-body"></div>
+              </div>
+
+              <!-- EDUCATION SECTION CARD -->
+              <div class="section-detail-card">
+                <div class="card-sec-header">
+                  <span>🎓 EDUCATIONAL DETAILS & DEGREES</span>
+                  <span class="sec-status-badge green">✓ Degree Verified</span>
+                </div>
+                <div id="sec-education-body" class="sec-card-body"></div>
+              </div>
+
+              <!-- INTERNSHIPS SECTION CARD -->
+              <div class="section-detail-card">
+                <div class="card-sec-header">
+                  <span>🚀 INTERNSHIPS & TRAINEESHIP EXPERIENCE</span>
+                  <span class="sec-status-badge purple">💼 Practical Experience</span>
+                </div>
+                <div id="sec-internships-body" class="sec-card-body"></div>
+              </div>
+
+              <!-- WORK EXPERIENCE SECTION CARD -->
+              <div class="section-detail-card">
+                <div class="card-sec-header">
+                  <span>💼 WORK EXPERIENCE & IMPACT BULLETS</span>
+                  <span class="sec-status-badge blue">⚡ Google XYZ Quantified</span>
+                </div>
+                <div id="sec-experience-body" class="sec-card-body"></div>
+              </div>
+
+              <!-- TECHNICAL & SOFT SKILLS SECTION CARD -->
+              <div class="section-detail-card">
+                <div class="card-sec-header">
+                  <span>🎯 SKILLS, TOOLS & FRAMEWORKS</span>
+                  <span class="sec-status-badge green">✓ Priority #1 Scanned</span>
+                </div>
+                <div id="sec-skills-body" class="sec-card-body"></div>
+              </div>
+
+              <!-- PROJECTS & CERTIFICATIONS CARD -->
+              <div class="section-detail-card">
+                <div class="card-sec-header">
+                  <span>🏆 PROJECTS & CERTIFICATIONS</span>
+                  <span class="sec-status-badge gold">🏅 Verified Credentials</span>
+                </div>
+                <div id="sec-projects-body" class="sec-card-body"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- TAB 2: BULLET REWRITES -->
         <div id="tab-bullets" class="tab-content">
           <div class="tab-intro">
-            <h3>Google XYZ Bullet Rewrites</h3>
+            <h3>Google XYZ Power Bullet Rewrites</h3>
             <p>Formula: <strong>"Accomplished [X], as measured by [Y], by doing [Z]"</strong></p>
           </div>
           <div id="bullets-list" class="bullets-container"></div>
@@ -239,39 +447,39 @@ Degree Name — University Name (Graduation Year)"></textarea>
 
         <!-- TAB 3: REAL LIFE ATS GUIDE -->
         <div id="tab-guide" class="tab-content">
-          <div class="card-simple full-width">
-            <h3>How to Make an ATS-Friendly Resume</h3>
-            <p class="card-sub">Follow these standard practices used by recruiters and ATS platforms (Workday, Taleo, Greenhouse, Lever):</p>
-
+          <div class="card-mono full-width">
+            <h3>💡 Real-Life Step-by-Step Guide: How to Make an ATS-Friendly Resume</h3>
+            <p class="card-sub" style="margin-bottom: 20px;">Follow these golden rules used by Fortune 500 recruiters and top ATS software (Workday, Taleo, Greenhouse, Lever):</p>
+            
             <div class="ats-tips-grid">
               <div class="tip-box">
                 <strong>1. Contact Info Format</strong>
-                <p>Put your Name, Phone, Email, City/State, and LinkedIn on standard body lines. Avoid placing contact details inside document headers or footers.</p>
+                <p>Put your Name, Phone, Email, Location (City, State), and LinkedIn link on single lines. <strong>DO NOT</strong> put contact info inside headers/footers or image graphics — ATS parsers cannot read header text!</p>
               </div>
 
               <div class="tip-box">
                 <strong>2. Google XYZ Bullet Formula</strong>
-                <p>Structure bullet points as: <em>"Accomplished [X], as measured by [Y], by doing [Z]"</em>. Quantify outcomes with percentages, revenue, or time saved.</p>
+                <p>Structure bullet points using Google's formula: <em>"Accomplished [X], as measured by [Y], by doing [Z]"</em>. Always quantify results with numbers (%, $, hours saved, team size).</p>
               </div>
 
               <div class="tip-box">
                 <strong>3. Standard Section Headings</strong>
-                <p>Use clear headings: <em>Professional Summary, Professional Experience, Skills, Education</em>. Avoid creative titles that parsers may skip.</p>
+                <p>Use simple, recognizable section headings: <em>Professional Summary, Professional Experience, Skills, Education</em>. Avoid clever names like "My Journey" or "What I Do".</p>
               </div>
 
               <div class="tip-box">
                 <strong>4. Single-Column Layout</strong>
-                <p>Multi-column tables, sidebars, and graphics can scramble reading order in ATS parsers. Stick to a clean single-column layout.</p>
+                <p>Multi-column tables, sidebars, and graphics scramble text when processed by Taleo/Workday. Always use a clean single-column paper flow.</p>
               </div>
 
               <div class="tip-box">
                 <strong>5. Exact Skill Keywords</strong>
-                <p>Include relevant hard skills from the job post in both your <em>Skills</em> section and inside your <em>Work Experience</em> bullets.</p>
+                <p>Include exact hard skills mentioned in the job post both in your <em>Skills</em> section and inside your <em>Work Experience</em> bullets (e.g. Project Management, SQL, Python).</p>
               </div>
 
               <div class="tip-box">
-                <strong>6. Clean PDF / DOCX Export</strong>
-                <p>Export as a text-selectable PDF or standard DOCX file. Avoid image-based scans or PNG resumes.</p>
+                <strong>6. PDF / DOCX Export</strong>
+                <p>Always export your document as a standard vector PDF or clean DOCX file. Avoid image-based PDF scans or PNG image resumes.</p>
               </div>
             </div>
           </div>
@@ -280,18 +488,18 @@ Degree Name — University Name (Graduation Year)"></textarea>
         <!-- TAB 4: OVERVIEW & AUDIT -->
         <div id="tab-overview" class="tab-content">
           <div class="two-col-grid">
-            <div class="card-simple">
-              <h3 class="card-title text-green">Strengths Detected</h3>
+            <div class="card-mono">
+              <h3 class="card-title text-success">✓ STRENGTHS DETECTED</h3>
               <ul id="strengths-list" class="styled-list"></ul>
             </div>
-            <div class="card-simple">
-              <h3 class="card-title text-blue">Areas to Improve</h3>
+            <div class="card-mono">
+              <h3 class="card-title text-warning">⚠️ WEAKNESSES TO FIX</h3>
               <ul id="weaknesses-list" class="styled-list"></ul>
             </div>
           </div>
 
-          <div class="card-simple full-width">
-            <h3 class="card-title">Section-by-Section ATS Audit</h3>
+          <div class="card-mono full-width">
+            <h3 class="card-title">📌 SECTION-BY-SECTION ATS AUDIT</h3>
             <div id="section-feedback" class="feedback-grid"></div>
           </div>
         </div>
@@ -299,17 +507,17 @@ Degree Name — University Name (Graduation Year)"></textarea>
         <!-- TAB 5: KEYWORDS & MATCH -->
         <div id="tab-keywords" class="tab-content">
           <div class="two-col-grid">
-            <div class="card-simple">
-              <h3>Recommended Keywords</h3>
-              <p class="card-sub">Include these relevant terms naturally in your Skills and Work Experience sections.</p>
+            <div class="card-mono">
+              <h3>🔑 High-Impact Keywords to Include</h3>
+              <p class="card-sub">Add these exact phrases into your Skills & Work Experience sections to boost ATS keyword ranking.</p>
               <div id="keywords-chips" class="chip-container"></div>
             </div>
-            <div class="card-simple">
-              <h3>Keyword Placement Strategy</h3>
+            <div class="card-mono">
+              <h3>🎯 ATS Keyword Strategy</h3>
               <ul class="styled-list">
-                <li>Place core keywords in both the <strong>Skills</strong> section and individual <strong>Experience bullets</strong>.</li>
-                <li>Write out both full terms and acronyms where helpful (e.g. <em>Search Engine Optimization (SEO)</em>).</li>
-                <li>Pair each skill with a concrete outcome rather than listing terms without context.</li>
+                <li>Place your core keywords in both the <strong>Skills</strong> section and inside individual <strong>Experience bullets</strong>.</li>
+                <li>Write out both acronyms and full names (e.g. <em>Search Engine Optimization (SEO)</em>).</li>
+                <li>Avoid stuffing keywords contextlessly; integrate them naturally into achievements.</li>
               </ul>
             </div>
           </div>
@@ -317,51 +525,52 @@ Degree Name — University Name (Graduation Year)"></textarea>
 
         <!-- BOTTOM ACTION ROW -->
         <div class="bottom-actions">
-          <button id="back-btn" type="button" class="btn-outline">Back to Editor</button>
-          <button id="top-btn" type="button" class="btn-outline">Back to Top</button>
+          <button id="back-btn" class="btn-outline-theme">← Back to Editor</button>
+          <button id="top-btn" class="btn-outline-theme">↑ Scroll to Top</button>
         </div>
       </section>
     </main>
 
-    <!-- FLOATING AI ASSISTANT -->
+    <!-- FLOATING AI ASSISTANT CHAT BOT -->
     <div id="ai-chat-widget" class="ai-chat-widget">
-      <button id="chat-toggle-btn" type="button" class="chat-toggle-btn" aria-expanded="false" aria-controls="chat-drawer">
-        <span>ATS Coach</span>
+      <button id="chat-toggle-btn" class="chat-toggle-btn">
+        <span class="chat-bot-icon">✦</span>
+        <span class="chat-bot-label">ATS AI Assistant</span>
       </button>
 
-      <div id="chat-drawer" class="chat-drawer hidden" role="dialog" aria-label="ATS Career Coach">
+      <div id="chat-drawer" class="chat-drawer hidden">
         <div class="chat-header">
           <div class="chat-title-group">
-            <span class="chat-status-dot" aria-hidden="true"></span>
+            <span class="chat-badge-icon">✦</span>
             <div>
-              <strong class="chat-bot-title">ATS Career Coach</strong>
-              <span class="chat-bot-status">Online</span>
+              <strong class="chat-bot-title">ATS Executive Coach</strong>
+              <span class="chat-bot-status">● Live AI Career Assistant</span>
             </div>
           </div>
-          <button id="chat-close-btn" type="button" class="chat-close-btn" aria-label="Close assistant">Close</button>
+          <button id="chat-close-btn" class="chat-close-btn">✕</button>
         </div>
 
         <div id="chat-messages" class="chat-messages">
           <div class="chat-msg bot">
-            <p>Hello. Ask me about the Google XYZ bullet formula, resume summaries, or improving your ATS score.</p>
+            <p>Hello! I am your <strong>ATS Executive Coach</strong>. How can I help you refine your resume, write bullet points, or optimize for target roles today?</p>
           </div>
         </div>
 
         <div class="chat-chips-bar">
-          <button type="button" class="chat-chip" data-prompt="Explain Google's XYZ bullet formula.">Google XYZ Formula</button>
-          <button type="button" class="chat-chip" data-prompt="How can I increase my ATS score?">Boost ATS Score</button>
-          <button type="button" class="chat-chip" data-prompt="How do I write a compelling summary?">Write Summary</button>
+          <button class="chat-chip" data-prompt="Explain Google's XYZ bullet formula.">💡 Google XYZ Formula</button>
+          <button class="chat-chip" data-prompt="How can I increase my ATS score?">⚡ Boost ATS Score</button>
+          <button class="chat-chip" data-prompt="How do I write a compelling summary?">📋 Write Summary</button>
         </div>
 
         <div class="chat-input-row">
-          <input type="text" id="chat-input" placeholder="Ask a resume question..." />
-          <button id="chat-send-btn" type="button" class="chat-send-btn">Send</button>
+          <input type="text" id="chat-input" placeholder="Ask AI Coach a question..." />
+          <button id="chat-send-btn" class="chat-send-btn">Send</button>
         </div>
       </div>
     </div>
 
     <footer class="footer-theme">
-      <p>ATS CV Pro &mdash; Clean ATS Resume Builder &amp; PDF Export</p>
+      <p>ATS CV Pro • Executive Resume Enhancer & Direct PDF Export Engine • Light & Dark Theme System</p>
     </footer>
   </div>
 
