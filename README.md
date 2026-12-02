@@ -1,22 +1,20 @@
-# CV Enhancer
+# ATS CV Pro (CV Enhancer)
 
-An AI-powered CV/resume enhancer. Paste or upload a CV and get:
+An AI-powered ATS resume builder and enhancer. Paste or upload a CV (`.pdf`, `.docx`, `.txt`) and get:
 
-- An honest 0–100 effectiveness score
-- Strengths & weaknesses
-- Section-by-section feedback (Summary, Experience, Skills, Education, etc.)
-- Before/after rewrites of your weakest bullet points, with reasons
-- Keyword suggestions (especially useful if you paste a target job description)
-- ATS (Applicant Tracking System) tips
-- A full, ready-to-use rewritten version of your CV in Markdown, which you can copy or download
+- An ATS readiness score (0–100) with category breakdown
+- Strengths, improvement areas, and section-by-section feedback
+- Before/after rewrites of your bullet points using the Google XYZ formula
+- Keyword suggestions tailored to a target role or job description
+- Live printable white paper resume preview with 3 templates and PDF/Markdown export
 
-## Tech stack
+## Tech Stack
 
-- **Backend:** Node.js + Express, calling the Anthropic Claude API
-- **Frontend:** Plain HTML/CSS/JavaScript (no build step required)
-- **File parsing:** Supports `.pdf`, `.docx`, and `.txt` uploads
+- **Backend:** Node.js + Express (`server/index.js`), optional Anthropic Claude API with built-in local ATS fallback
+- **Frontend:** Vanilla HTML/CSS/JavaScript (`public/`) — responsive white, blue, and green UI
+- **File Parsing:** `.pdf`, `.docx`, `.doc`, and `.txt` uploads (up to 15MB)
 
-## Setup
+## Local Setup
 
 1. **Install dependencies**
 
@@ -24,17 +22,12 @@ An AI-powered CV/resume enhancer. Paste or upload a CV and get:
    npm install
    ```
 
-2. **Add your Anthropic API key**
+2. **Configure environment (optional)**
 
-   Copy `.env.example` to `.env` and paste in your key from [console.anthropic.com](https://console.anthropic.com/):
+   Copy `.env.example` to `.env`. If `ANTHROPIC_API_KEY` is omitted, the built-in local ATS engine runs automatically.
 
    ```bash
    cp .env.example .env
-   ```
-
-   ```
-   ANTHROPIC_API_KEY=sk-ant-...
-   PORT=3000
    ```
 
 3. **Run the server**
@@ -45,35 +38,33 @@ An AI-powered CV/resume enhancer. Paste or upload a CV and get:
 
 4. Open **http://localhost:3000** in your browser.
 
-## How it works
+## Deployment
 
-- The frontend (`public/`) lets you paste CV text directly, or upload a `.pdf` / `.docx` / `.txt` file (parsed server-side with `pdf-parse` / `mammoth`).
-- You can optionally add a **target role** and/or paste a **job description** — the AI will tailor its keyword suggestions and feedback accordingly.
-- On submit, the frontend calls `POST /api/enhance`, which sends your CV (plus a detailed instruction prompt) to Claude and asks for structured JSON feedback.
-- The result is rendered as: an overview tab, a bullet-rewrite tab, a keywords/ATS tab, and a full rewritten CV tab (copy or download as Markdown).
+The repository is ready to deploy on Node hosts and containers:
 
-## Project structure
+- **Healthcheck:** `GET /api/health`
+- **Render:** Included `render.yaml` blueprint
+- **Docker / Cloud Run / Fly.io:** Included `Dockerfile` and `.dockerignore`
+  ```bash
+  docker build -t ats-cv-pro .
+  docker run -p 3000:3000 -e ANTHROPIC_API_KEY=your_key ats-cv-pro
+  ```
+- **Railway / Heroku / PaaS:** Included `Procfile` (`web: node server/index.js`) and `engines.node >= 18.0.0` in `package.json`
 
-```
-cv-enhancer/
+## Project Structure
+
+```text
+cv-enhancer01/
+├── Dockerfile
+├── .dockerignore
+├── Procfile
+├── render.yaml
 ├── package.json
 ├── .env.example
 ├── server/
-│   └── index.js        # Express server + Claude API calls + file parsing
+│   └── index.js        # Express server, API routes, file parsing, ATS engine
 └── public/
-    ├── index.html       # UI markup
-    ├── style.css        # Dark-mode styling
-    └── app.js           # Frontend logic (fetch calls, rendering, tabs)
+    ├── index.html      # Responsive HTML markup
+    ├── style.css       # White, blue & green responsive stylesheet
+    └── app.js          # Frontend state, markdown rendering, PDF export, chat
 ```
-
-## Customizing
-
-- **Change the model:** edit the `model` field in `server/index.js` (`enhanceCvWithClaude`).
-- **Change the tone/rules of feedback:** edit the `systemPrompt` string in `server/index.js`.
-- **Style changes:** all colors are CSS variables at the top of `public/style.css`.
-
-## Notes
-
-- Nothing is stored — each request is stateless. If you want to save CV history, you'd add a database (e.g. SQLite/Postgres) and a `/api/history` route.
-- The app never invents facts, employers, or metrics that weren't in your original CV — it only improves wording, structure, and clarity of what you gave it.
-- File uploads are capped at 8MB.

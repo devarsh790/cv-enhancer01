@@ -1,5 +1,5 @@
 // ==========================================================================
-// ATS CV PRO — FRONTEND ENGINE, DIRECT PDF EXPORT, DUAL THEME & AI CHAT BOT
+// ATS CV PRO — FRONTEND ENGINE, PDF EXPORT & AI COACH
 // ==========================================================================
 
 const GUIDED_STARTER_TEMPLATE = `YOUR FULL NAME
@@ -30,7 +30,7 @@ Bachelor of Science / Business Administration — State University (Graduation Y
 
 const PRESETS = {
   swe: {
-    role: "Software Engineer",
+    role: 'Software Engineer',
     text: `ALEX RIVERA
 San Francisco, CA | alex.rivera@example.com | (555) 234-5678 | linkedin.com/in/alexrivera-dev
 
@@ -56,10 +56,10 @@ Full Stack Engineer — Apex Software Solutions | Oakland, CA (2019 – 2022)
 
 EDUCATION
 Bachelor of Science in Computer Science — University of California, Berkeley (2015 – 2019)`,
-    job: `Looking for a Software Engineer to architect web applications, optimize REST/GraphQL APIs, reduce load times, improve microservices test coverage, and leverage Docker, React, TypeScript, and AWS.`
+    job: 'Looking for a Software Engineer to architect web applications, optimize REST/GraphQL APIs, reduce load times, improve microservices test coverage, and leverage Docker, React, TypeScript, and AWS.'
   },
   pm: {
-    role: "Product Manager",
+    role: 'Product Manager',
     text: `JORDAN TAYLOR
 New York, NY | jordan.taylor@example.com | (555) 987-6543 | linkedin.com/in/jordantaylor-pm
 
@@ -83,10 +83,10 @@ Product Manager — GrowthMetrics Inc. | New York, NY (2018 – 2021)
 
 EDUCATION
 Bachelor of Business Administration — New York University (2014 – 2018)`,
-    job: `Seeking a Product Manager to own product lifecycle, improve conversion funnel metrics, lead sprint planning, conduct user testing, write PRDs, and work with engineering.`
+    job: 'Seeking a Product Manager to own product lifecycle, improve conversion funnel metrics, lead sprint planning, conduct user testing, write PRDs, and work with engineering.'
   },
   data: {
-    role: "Data Analyst",
+    role: 'Data Analyst',
     text: `MORGAN CHEN
 Chicago, IL | morgan.chen@example.com | (555) 345-6789 | linkedin.com/in/morganchen-data
 
@@ -105,10 +105,10 @@ Data Analyst — Vanguard Financial Group | Chicago, IL (2022 – Present)
 
 EDUCATION
 Bachelor of Science in Statistics — Northwestern University (2018 – 2022)`,
-    job: `Data Analyst position requiring strong SQL proficiency, Python data manipulation, Tableau dashboarding, ETL pipelines, and statistical modeling.`
+    job: 'Data Analyst position requiring strong SQL proficiency, Python data manipulation, Tableau dashboarding, ETL pipelines, and statistical modeling.'
   },
   mkt: {
-    role: "Growth Marketing Manager",
+    role: 'Growth Marketing Manager',
     text: `TAYLOR REID
 Austin, TX | taylor.reid@example.com | (555) 876-5432 | linkedin.com/in/taylorreid-mkt
 
@@ -127,7 +127,7 @@ Growth Marketing Manager — SaaSify Inc. | Austin, TX (2021 – Present)
 
 EDUCATION
 Bachelor of Arts in Marketing — University of Texas at Austin (2016 – 2020)`,
-    job: `Growth Marketer wanted to scale paid campaigns, execute SEO strategies, optimize conversion funnels, write ad copy, and manage multi-channel budgets.`
+    job: 'Growth Marketer wanted to scale paid campaigns, execute SEO strategies, optimize conversion funnels, write ad copy, and manage multi-channel budgets.'
   }
 };
 
@@ -145,13 +145,11 @@ const els = {
   uploadStatus: document.getElementById('upload-status'),
   enhanceBtn: document.getElementById('enhance-btn'),
   errorMsg: document.getElementById('error-msg'),
-  
-  // Results Elements
+
   scoreNumber: document.getElementById('score-number'),
   scoreVerdict: document.getElementById('score-verdict'),
   summaryText: document.getElementById('summary-text'),
-  
-  // Breakdown Meters
+
   mFormat: document.getElementById('m-format'),
   barFormat: document.getElementById('bar-format'),
   mVerbs: document.getElementById('m-verbs'),
@@ -161,7 +159,6 @@ const els = {
   mKeywords: document.getElementById('m-keywords'),
   barKeywords: document.getElementById('bar-keywords'),
 
-  // Lists & Tabs
   strengthsList: document.getElementById('strengths-list'),
   weaknessesList: document.getElementById('weaknesses-list'),
   sectionFeedback: document.getElementById('section-feedback'),
@@ -170,21 +167,18 @@ const els = {
   paperDocument: document.getElementById('paper-document'),
   paperContent: document.getElementById('paper-content'),
 
-  // Buttons & Navigation
   backBtn: document.getElementById('back-btn'),
   topBtn: document.getElementById('top-btn'),
   copyBtn: document.getElementById('copy-btn'),
   downloadMdBtn: document.getElementById('download-md-btn'),
   downloadPdfBtn: document.getElementById('download-pdf-btn'),
 
-  // Scratch & Upload New Buttons
   createScratchBtn: document.getElementById('create-scratch-btn'),
   heroBlankBtn: document.getElementById('hero-blank-btn'),
   loadGuideTemplateBtn: document.getElementById('load-guide-template-btn'),
   newUploadNavBtn: document.getElementById('new-upload-nav-btn'),
   toolbarNewUploadBtn: document.getElementById('toolbar-new-upload-btn'),
 
-  // AI Chat Bot
   chatToggleBtn: document.getElementById('chat-toggle-btn'),
   chatDrawer: document.getElementById('chat-drawer'),
   chatCloseBtn: document.getElementById('chat-close-btn'),
@@ -194,34 +188,6 @@ const els = {
 };
 
 let currentEnhancedCvMd = '';
-
-// ---- Theme Switcher Engine (Light / Dark Mode) ----
-const themeToggleBtn = document.getElementById('theme-toggle-btn');
-const themeIcon = document.getElementById('theme-icon');
-const themeLabel = document.getElementById('theme-label');
-
-function setTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('ats_theme', theme);
-  if (theme === 'light') {
-    if (themeIcon) themeIcon.textContent = '☀️';
-    if (themeLabel) themeLabel.textContent = 'Light Mode';
-  } else {
-    if (themeIcon) themeIcon.textContent = '🌙';
-    if (themeLabel) themeLabel.textContent = 'Dark Mode';
-  }
-}
-
-const savedTheme = localStorage.getItem('ats_theme') || 'dark';
-setTheme(savedTheme);
-
-if (themeToggleBtn) {
-  themeToggleBtn.addEventListener('click', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-  });
-}
 
 function showView(view) {
   [els.inputView, els.loadingView, els.resultsView].forEach((v) => v.classList.add('hidden'));
@@ -234,7 +200,7 @@ function loadStarterTemplate() {
   els.targetRole.value = '';
   els.jobDesc.value = '';
   els.errorMsg.textContent = '';
-  els.uploadStatus.textContent = '✨ Loaded ATS Blank Resume Starter Template';
+  els.uploadStatus.textContent = 'Loaded blank ATS resume template.';
   showView(els.inputView);
   window.scrollTo({ top: els.inputView.offsetTop - 20, behavior: 'smooth' });
 }
@@ -261,7 +227,7 @@ document.querySelectorAll('.preset-chip[data-preset]').forEach((chip) => {
       els.targetRole.value = PRESETS[pKey].role;
       els.jobDesc.value = PRESETS[pKey].job;
       els.errorMsg.textContent = '';
-      els.uploadStatus.textContent = `✓ Loaded sample preset: ${PRESETS[pKey].role}`;
+      els.uploadStatus.textContent = `Loaded preset: ${PRESETS[pKey].role}`;
     }
   });
 });
@@ -279,14 +245,21 @@ if (els.dropZone) {
     els.cvFile.click();
   });
 
-  ['dragenter', 'dragover'].forEach(eventName => {
+  els.dropZone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      els.cvFile.click();
+    }
+  });
+
+  ['dragenter', 'dragover'].forEach((eventName) => {
     els.dropZone.addEventListener(eventName, (e) => {
       e.preventDefault();
       els.dropZone.classList.add('dragover');
     });
   });
 
-  ['dragleave', 'drop'].forEach(eventName => {
+  ['dragleave', 'drop'].forEach((eventName) => {
     els.dropZone.addEventListener(eventName, (e) => {
       e.preventDefault();
       els.dropZone.classList.remove('dragover');
@@ -317,7 +290,7 @@ async function handleFileUpload(file) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Upload failed');
     els.cvText.value = data.text.trim();
-    els.uploadStatus.textContent = `✓ Loaded ${file.name}`;
+    els.uploadStatus.textContent = `Loaded ${file.name}`;
     els.errorMsg.textContent = '';
   } catch (err) {
     els.uploadStatus.textContent = '';
@@ -331,14 +304,15 @@ els.enhanceBtn.addEventListener('click', async () => {
   els.errorMsg.textContent = '';
 
   showView(els.loadingView);
-  
+
   const steps = [
     'Scanning ATS formatting and section boundaries...',
-    'Evaluating Google XYZ action verbs & metrics density...',
+    'Evaluating Google XYZ action verbs and metrics...',
     'Checking target role keyword alignment...',
-    'Formatting 100% ATS-compliant pure paper document...'
+    'Preparing clean printable resume document...'
   ];
   let stepIdx = 0;
+  els.loadingStep.textContent = steps[0];
   const interval = setInterval(() => {
     stepIdx = (stepIdx + 1) % steps.length;
     els.loadingStep.textContent = steps[stepIdx];
@@ -351,8 +325,8 @@ els.enhanceBtn.addEventListener('click', async () => {
       body: JSON.stringify({
         cvText,
         targetRole: els.targetRole.value.trim(),
-        jobDescription: els.jobDesc.value.trim(),
-      }),
+        jobDescription: els.jobDesc.value.trim()
+      })
     });
 
     clearInterval(interval);
@@ -375,18 +349,21 @@ function renderResults(data) {
   els.scoreNumber.textContent = score;
 
   if (score >= 85) {
-    els.scoreVerdict.textContent = 'EXCELLENT • TOP 5% ATS READINESS';
+    els.scoreVerdict.textContent = 'Excellent ATS Readiness';
+    els.scoreVerdict.classList.remove('needs-work');
   } else if (score >= 70) {
-    els.scoreVerdict.textContent = 'GOOD • PASSES ATS THRESHOLD';
+    els.scoreVerdict.textContent = 'Good — Passes ATS Threshold';
+    els.scoreVerdict.classList.remove('needs-work');
   } else {
-    els.scoreVerdict.textContent = 'NEEDS ENHANCEMENT • ATS RISK';
+    els.scoreVerdict.textContent = 'Needs Improvement';
+    els.scoreVerdict.classList.add('needs-work');
   }
 
   const bd = data.ats_breakdown || { formatting: 90, impact: 70, action_verbs: 75, keywords: 80 };
-  
+
   els.mFormat.textContent = `${bd.formatting}%`;
   els.barFormat.style.width = `${bd.formatting}%`;
-  
+
   els.mVerbs.textContent = `${bd.action_verbs}%`;
   els.barVerbs.style.width = `${bd.action_verbs}%`;
 
@@ -398,10 +375,10 @@ function renderResults(data) {
 
   els.summaryText.textContent = data.summary || '';
 
-  els.strengthsList.innerHTML = (data.strengths || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
-  els.weaknessesList.innerHTML = (data.weaknesses || []).map(w => `<li>${escapeHtml(w)}</li>`).join('');
+  els.strengthsList.innerHTML = (data.strengths || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('');
+  els.weaknessesList.innerHTML = (data.weaknesses || []).map((w) => `<li>${escapeHtml(w)}</li>`).join('');
 
-  els.sectionFeedback.innerHTML = (data.section_feedback || []).map(sf => `
+  els.sectionFeedback.innerHTML = (data.section_feedback || []).map((sf) => `
     <div class="feedback-item">
       <strong>${escapeHtml(sf.section)}</strong>
       <p>${escapeHtml(sf.feedback)}</p>
@@ -409,34 +386,44 @@ function renderResults(data) {
   `).join('');
 
   els.bulletsList.innerHTML = (data.bullet_rewrites || []).map((b, i) => `
-    <div class="bullet-card-mono">
-      <span class="bullet-badge orig">ORIGINAL BULLET #${i + 1}</span>
+    <div class="bullet-card-simple">
+      <span class="bullet-badge orig">Original #${i + 1}</span>
       <p class="bullet-text orig-text">${escapeHtml(b.original)}</p>
-      
-      <span class="bullet-badge improved">GOOGLE XYZ POWER BULLET</span>
+
+      <span class="bullet-badge improved">Google XYZ Rewrite</span>
       <p class="bullet-text imp-text">
-        ${escapeHtml(b.improved)}
-        <button class="btn-outline-theme" style="margin-left: 10px; padding: 2px 8px; font-size: 11px;" onclick="copySingleBullet(this, '${escapeJs(b.improved)}')">📋 Copy</button>
+        <span>${escapeHtml(b.improved)}</span>
+        <button type="button" class="btn-outline copy-bullet-btn" data-bullet="${escapeAttr(b.improved)}">Copy</button>
       </p>
-      
-      <div class="bullet-why-box">💡 ${escapeHtml(b.why)}</div>
+
+      <div class="bullet-why-box">${escapeHtml(b.why)}</div>
     </div>
   `).join('');
 
-  els.keywordsChips.innerHTML = (data.keyword_suggestions || []).map(k => `
-    <span class="chip-mono">+ ${escapeHtml(k)}</span>
+  els.keywordsChips.innerHTML = (data.keyword_suggestions || []).map((k) => `
+    <span class="chip-item">${escapeHtml(k)}</span>
   `).join('');
 
   currentEnhancedCvMd = data.enhanced_cv_markdown || '';
   els.paperContent.innerHTML = markdownToHtml(currentEnhancedCvMd);
 }
 
-function copySingleBullet(btn, text) {
-  navigator.clipboard.writeText(text);
-  const origText = btn.textContent;
-  btn.textContent = '✓ Copied!';
-  setTimeout(() => (btn.textContent = origText), 1500);
-}
+// Delegated copy handler for rewritten bullets
+els.bulletsList.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.copy-bullet-btn');
+  if (!btn) return;
+  const text = btn.getAttribute('data-bullet') || '';
+  try {
+    await navigator.clipboard.writeText(text);
+    const origText = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => {
+      btn.textContent = origText;
+    }, 1500);
+  } catch (err) {
+    console.error('Copy failed:', err);
+  }
+});
 
 function escapeHtml(str) {
   const div = document.createElement('div');
@@ -444,39 +431,89 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-function escapeJs(str) {
-  return (str || '').replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, ' ');
+function escapeAttr(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function formatInlineMarkdown(escapedLine) {
+  return escapedLine
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>');
 }
 
 function markdownToHtml(md) {
   if (!md) return '';
-  
-  let html = md
-    .replace(/^# (.*$)/gim, '<h1>$1</h1>')
-    .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-    .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-    .replace(/^---/gim, '<hr/>')
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/^- (.*$)/gim, '<li>$1</li>');
 
-  html = html.replace(/(<li>.*<\/li>)/gis, '<ul>$1</ul>');
-  
-  const paragraphs = html.split('\n\n');
-  return paragraphs.map(p => {
-    if (p.trim().startsWith('<h') || p.trim().startsWith('<ul') || p.trim().startsWith('<hr')) {
-      return p;
+  const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let inList = false;
+
+  const closeList = () => {
+    if (inList) {
+      out.push('</ul>');
+      inList = false;
     }
-    return `<p>${p.trim()}</p>`;
-  }).join('');
+  };
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      closeList();
+      continue;
+    }
+
+    if (/^---+$/.test(trimmed)) {
+      closeList();
+      out.push('<hr/>');
+      continue;
+    }
+
+    if (trimmed.startsWith('### ')) {
+      closeList();
+      out.push(`<h3>${formatInlineMarkdown(escapeHtml(trimmed.slice(4)))}</h3>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('## ')) {
+      closeList();
+      out.push(`<h2>${formatInlineMarkdown(escapeHtml(trimmed.slice(3)))}</h2>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('# ')) {
+      closeList();
+      out.push(`<h1>${formatInlineMarkdown(escapeHtml(trimmed.slice(2)))}</h1>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('- ')) {
+      if (!inList) {
+        out.push('<ul>');
+        inList = true;
+      }
+      out.push(`<li>${formatInlineMarkdown(escapeHtml(trimmed.slice(2)))}</li>`);
+      continue;
+    }
+
+    closeList();
+    out.push(`<p>${formatInlineMarkdown(escapeHtml(trimmed))}</p>`);
+  }
+
+  closeList();
+  return out.join('');
 }
 
 // ---- Templates Switcher ----
 document.querySelectorAll('.template-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.template-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-    
+
     const tpl = btn.dataset.tpl;
     els.paperDocument.className = `paper-sheet tpl-${tpl}`;
   });
@@ -499,8 +536,10 @@ els.topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: '
 // ---- Export Actions ----
 els.copyBtn.addEventListener('click', async () => {
   await navigator.clipboard.writeText(currentEnhancedCvMd);
-  els.copyBtn.textContent = '✓ Copied!';
-  setTimeout(() => (els.copyBtn.textContent = '📋 Copy Text'), 1500);
+  els.copyBtn.textContent = 'Copied';
+  setTimeout(() => {
+    els.copyBtn.textContent = 'Copy Text';
+  }, 1500);
 });
 
 els.downloadMdBtn.addEventListener('click', () => {
@@ -517,13 +556,11 @@ els.downloadMdBtn.addEventListener('click', () => {
 function triggerPdfExport(btn) {
   const targetBtn = btn || els.downloadPdfBtn;
   const origText = targetBtn.textContent;
-  targetBtn.textContent = '⌛ Generating PDF...';
+  targetBtn.textContent = 'Generating PDF...';
 
-  // 1. Clone the paper document element
   const originalEl = els.paperDocument;
   const clone = originalEl.cloneNode(true);
 
-  // 2. Set explicit standalone styling to prevent scroll clipping or blank canvas issues
   clone.id = 'pdf-export-temp-node';
   clone.style.position = 'fixed';
   clone.style.top = '0';
@@ -534,14 +571,15 @@ function triggerPdfExport(btn) {
   clone.style.color = '#000000';
   clone.style.zIndex = '99999';
   clone.style.boxShadow = 'none';
+  clone.style.border = 'none';
 
   document.body.appendChild(clone);
 
   const opt = {
-    margin:       [10, 10, 10, 10],
-    filename:     'Executive_ATS_Resume.pdf',
-    image:        { type: 'jpeg', quality: 0.98 },
-    html2canvas:  {
+    margin: [10, 10, 10, 10],
+    filename: 'Executive_ATS_Resume.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: {
       scale: 2,
       useCORS: true,
       logging: false,
@@ -549,7 +587,7 @@ function triggerPdfExport(btn) {
       scrollX: 0,
       scrollY: 0
     },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
   };
 
   const cleanup = () => {
@@ -560,16 +598,23 @@ function triggerPdfExport(btn) {
   };
 
   if (typeof html2pdf !== 'undefined') {
-    html2pdf().set(opt).from(clone).save().then(() => {
-      cleanup();
-      targetBtn.textContent = '✓ PDF Downloaded!';
-      setTimeout(() => (targetBtn.textContent = origText), 2000);
-    }).catch(err => {
-      console.error('PDF Export Error:', err);
-      cleanup();
-      window.print();
-      targetBtn.textContent = origText;
-    });
+    html2pdf()
+      .set(opt)
+      .from(clone)
+      .save()
+      .then(() => {
+        cleanup();
+        targetBtn.textContent = 'PDF Downloaded';
+        setTimeout(() => {
+          targetBtn.textContent = origText;
+        }, 2000);
+      })
+      .catch((err) => {
+        console.error('PDF Export Error:', err);
+        cleanup();
+        window.print();
+        targetBtn.textContent = origText;
+      });
   } else {
     cleanup();
     window.print();
@@ -586,16 +631,22 @@ const directPrintPdfBtn = document.getElementById('direct-print-pdf-btn');
 if (printPdfBtn) printPdfBtn.addEventListener('click', () => window.print());
 if (directPrintPdfBtn) directPrintPdfBtn.addEventListener('click', () => window.print());
 
-// ---- AI Assistant Chatbot Widget ----
+// ---- AI Assistant Widget ----
+function setChatOpen(open) {
+  els.chatDrawer.classList.toggle('hidden', !open);
+  els.chatToggleBtn.setAttribute('aria-expanded', String(open));
+}
+
 els.chatToggleBtn.addEventListener('click', () => {
-  els.chatDrawer.classList.toggle('hidden');
+  const isHidden = els.chatDrawer.classList.contains('hidden');
+  setChatOpen(isHidden);
 });
 
 els.chatCloseBtn.addEventListener('click', () => {
-  els.chatDrawer.classList.add('hidden');
+  setChatOpen(false);
 });
 
-document.querySelectorAll('.chat-chip').forEach(chip => {
+document.querySelectorAll('.chat-chip').forEach((chip) => {
   chip.addEventListener('click', () => {
     const promptText = chip.dataset.prompt;
     sendChatMessage(promptText);
@@ -628,7 +679,7 @@ async function sendChatMessage(userText) {
 
   const botDiv = document.createElement('div');
   botDiv.className = 'chat-msg bot';
-  botDiv.innerHTML = '<p><em>✦ ATS AI Coach is analyzing your request...</em></p>';
+  botDiv.innerHTML = '<p><em>Thinking...</em></p>';
   els.chatMessages.appendChild(botDiv);
   els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
 
@@ -644,9 +695,9 @@ async function sendChatMessage(userText) {
     });
 
     const data = await res.json();
-    botDiv.innerHTML = markdownToHtml(data.reply || 'Thank you! Let me know if you need further resume refinements.');
+    botDiv.innerHTML = markdownToHtml(data.reply || 'Let me know if you need further resume refinements.');
   } catch (err) {
-    botDiv.innerHTML = '<p>Unable to connect to AI Coach. Please check server logs.</p>';
+    botDiv.innerHTML = '<p>Unable to reach the assistant right now. Please try again.</p>';
   }
 
   els.chatMessages.scrollTop = els.chatMessages.scrollHeight;

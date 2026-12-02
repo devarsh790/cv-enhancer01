@@ -8,24 +8,63 @@ const pdfParse = require('pdf-parse');
 const mammoth = require('mammoth');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
+const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
+
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
 
 let anthropic = null;
-if (process.env.ANTHROPIC_API_KEY) {
+if (process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_API_KEY !== 'your_api_key_here') {
   try {
     anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   } catch (e) {
-    console.warn('⚠️ Could not initialize Anthropic client:', e.message);
+    console.warn('Could not initialize Anthropic client:', e.message);
   }
 } else {
-  console.warn('\n⚠️ ANTHROPIC_API_KEY is not set. Using high-performance built-in ML/NLP local ATS engine.\n');
+  console.log('ANTHROPIC_API_KEY is not set. Using built-in local ATS engine.');
 }
 
-app.use(cors());
-app.use(express.json({ limit: '10mb' }));
-app.use(express.static(path.join(__dirname, '..', 'public')));
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024 } });
+app.use(
+  cors({
+    origin: allowedOrigins.length > 0 ? allowedOrigins : true,
+    methods: ['GET', 'POST', 'OPTIONS']
+  })
+);
+
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+app.use(express.json({ limit: '10mb' }));
+app.use(
+  express.static(path.join(__dirname, '..', 'public'), {
+    maxAge: process.env.NODE_ENV === 'production' ? '1d' : 0
+  })
+);
+
+const ALLOWED_EXTENSIONS = new Set(['.pdf', '.docx', '.doc', '.txt']);
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_FILE_SIZE_BYTES },
+  fileFilter: (req, file, cb) => {
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    if (!ext || ALLOWED_EXTENSIONS.has(ext)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Unsupported file type. Please upload a PDF, DOCX, or TXT file.'));
+    }
+  }
+});
 
 // ==========================================================================
 // FILE EXTRACTION HELPER (PDF, DOCX, TXT)
@@ -308,7 +347,7 @@ Rules:
         return JSON.parse(cleaned);
       }
     } catch (err) {
-      console.warn('⚠️ Anthropic API call failed, using local ATS engine:', err.message);
+      console.warn('Anthropic API call failed, using local ATS engine:', err.message);
     }
   }
 
@@ -321,7 +360,7 @@ async function handleAiChat({ message, cvText = '', targetRole = '' }) {
       const response = await anthropic.messages.create({
         model: 'claude-3-7-sonnet-20250219',
         max_tokens: 1500,
-        system: `You are ✦ ATS AI Coach, an expert executive resume advisor and career strategist.
+        system: `You are ATS AI Coach, an expert executive resume advisor and career strategist.
 Give practical, real-life ATS advice using Google's XYZ bullet formula.`,
         messages: [
           {
@@ -334,19 +373,19 @@ Give practical, real-life ATS advice using Google's XYZ bullet formula.`,
       const textBlock = response.content.find(b => b.type === 'text');
       if (textBlock) return textBlock.text;
     } catch (e) {
-      console.warn('⚠️ Chat AI API error, using local bot:', e.message);
+      console.warn('Chat AI API error, using local bot:', e.message);
     }
   }
 
   const msgLower = message.toLowerCase();
   if (msgLower.includes('xyz') || msgLower.includes('formula') || msgLower.includes('google')) {
-    return `**✦ Google's XYZ Resume Bullet Formula:**\n\nStructure every achievement bullet like this:\n> **"Accomplished [X], as measured by [Y], by doing [Z]"**\n\n**Real-Life Example:**\n- *"Increased mobile app user retention by 28% [X] (measured via Mixpanel analytics [Y]) by redesigning the onboarding flow [Z]."*`;
+    return `**Google's XYZ Resume Bullet Formula:**\n\nStructure every achievement bullet like this:\n**"Accomplished [X], as measured by [Y], by doing [Z]"**\n\n**Real-Life Example:**\n- *Increased mobile app user retention by 28% [X] (measured via Mixpanel analytics [Y]) by redesigning the onboarding flow [Z].*`;
   }
   if (msgLower.includes('summary') || msgLower.includes('profile')) {
-    return `**✦ Real-Life ATS Summary Formula:**\n\n1. **Sentence 1 (Identity):** *"Results-oriented ${targetRole || 'Professional'} with X years of experience in [Core Field]."* \n2. **Sentence 2 (Key Skills):** *"Proficient in [Skill 1], [Skill 2], and strategic execution."*\n3. **Sentence 3 (Top Metric):** *"Track record of delivering [Key Result/Metric]."*`;
+    return `**Real-Life ATS Summary Formula:**\n\n1. **Sentence 1 (Identity):** *Results-oriented ${targetRole || 'Professional'} with X years of experience in [Core Field].*\n2. **Sentence 2 (Key Skills):** *Proficient in [Skill 1], [Skill 2], and strategic execution.*\n3. **Sentence 3 (Top Metric):** *Track record of delivering [Key Result/Metric].*`;
   }
   
-  return `**✦ ATS Real-Life Strategy Tip:**\n\n1. **Use Single-Column Layouts:** Standard ATS scanners (Workday, Taleo, Greenhouse) struggle with multi-column tables and text boxes.\n2. **Google XYZ Formula:** Always pair your action verbs with measurable metrics ($ saved, % growth, hours reduced).\n3. **Simple File Formats:** Export as PDF or DOCX using standard ATS fonts like Inter, Georgia, or Arial.`;
+  return `**ATS Real-Life Strategy Tips:**\n\n1. **Use Single-Column Layouts:** Standard ATS scanners (Workday, Taleo, Greenhouse) struggle with multi-column tables and text boxes.\n2. **Google XYZ Formula:** Always pair your action verbs with measurable metrics ($ saved, % growth, hours reduced).\n3. **Simple File Formats:** Export as PDF or DOCX using standard ATS fonts like Inter, Georgia, or Arial.`;
 }
 
 // ---------- Routes ----------
@@ -389,8 +428,50 @@ app.post('/api/upload', upload.single('cvFile'), async (req, res) => {
   }
 });
 
-app.get('/api/health', (req, res) => res.json({ ok: true, engine: anthropic ? 'claude-ai' : 'ml-local-ats-engine' }));
-
-app.listen(PORT, () => {
-  console.log(`\n✅ Professional ATS CV Enhancer & Maker running at http://localhost:${PORT}\n`);
+app.get('/api/health', (req, res) => {
+  res.json({
+    ok: true,
+    status: 'healthy',
+    engine: anthropic ? 'claude-ai' : 'ml-local-ats-engine',
+    uptime: Math.round(process.uptime())
+  });
 });
+
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
+});
+
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({ error: 'File exceeds the 15MB upload limit.' });
+    }
+    return res.status(400).json({ error: err.message });
+  }
+  if (err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON request body.' });
+  }
+  if (err) {
+    return res.status(400).json({ error: err.message || 'Bad request.' });
+  }
+  next();
+});
+
+const server = app.listen(PORT, HOST, () => {
+  console.log(`ATS CV Pro running on http://${HOST}:${PORT}`);
+});
+
+function shutdown(signal) {
+  console.log(`Received ${signal}. Closing HTTP server...`);
+  server.close(() => {
+    process.exit(0);
+  });
+  setTimeout(() => process.exit(1), 10000).unref();
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
